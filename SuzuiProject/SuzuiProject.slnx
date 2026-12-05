@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Examples/Examples.csproj" />
+  <Project Path="Suzui/Suzui.csproj" />
+  <Project Path="SuzuIDE/SuzuIDE.csproj" />
+</Solution>

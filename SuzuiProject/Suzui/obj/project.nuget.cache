@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "dgSpecHash": "SDHlZNTgEFU=",
+  "success": true,
+  "projectFilePath": "/home/yves/Documents/Dev/CSharp/Suzui/0.1/SuzuiProject/Suzui/Suzui.csproj",
+  "expectedPackageFiles": [
+    "/home/yves/.nuget/packages/csdl3/2026.12.2/csdl3.2026.12.2.nupkg.sha512",
+    "/home/yves/.nuget/packages/sdl3-cs.linux/3.4.20/sdl3-cs.linux.3.4.20.nupkg.sha512",
+    "/home/yves/.nuget/packages/sdl3-cs.linux.image/3.4.8.1/sdl3-cs.linux.image.3.4.8.1.nupkg.sha512",
+    "/home/yves/.nuget/packages/sdl3-cs.linux.mixer/3.2.4.15/sdl3-cs.linux.mixer.3.2.4.15.nupkg.sha512",
+    "/home/yves/.nuget/packages/sdl3-cs.linux.ttf/3.2.2.15/sdl3-cs.linux.ttf.3.2.2.15.nupkg.sha512"
+  ],
+  "logs": []
+}

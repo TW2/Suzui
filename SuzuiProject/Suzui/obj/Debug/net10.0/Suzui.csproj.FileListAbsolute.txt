@@ -1,0 +1,12 @@
+/home/yves/Documents/Dev/CSharp/Suzui/0.1/SuzuiProject/Suzui/bin/Debug/net10.0/Suzui.deps.json
+/home/yves/Documents/Dev/CSharp/Suzui/0.1/SuzuiProject/Suzui/bin/Debug/net10.0/Suzui.dll
+/home/yves/Documents/Dev/CSharp/Suzui/0.1/SuzuiProject/Suzui/bin/Debug/net10.0/Suzui.pdb
+/home/yves/Documents/Dev/CSharp/Suzui/0.1/SuzuiProject/Suzui/obj/Debug/net10.0/Suzui.csproj.AssemblyReference.cache
+/home/yves/Documents/Dev/CSharp/Suzui/0.1/SuzuiProject/Suzui/obj/Debug/net10.0/Suzui.GeneratedMSBuildEditorConfig.editorconfig
+/home/yves/Documents/Dev/CSharp/Suzui/0.1/SuzuiProject/Suzui/obj/Debug/net10.0/Suzui.AssemblyInfoInputs.cache
+/home/yves/Documents/Dev/CSharp/Suzui/0.1/SuzuiProject/Suzui/obj/Debug/net10.0/Suzui.AssemblyInfo.cs
+/home/yves/Documents/Dev/CSharp/Suzui/0.1/SuzuiProject/Suzui/obj/Debug/net10.0/Suzui.csproj.CoreCompileInputs.cache
+/home/yves/Documents/Dev/CSharp/Suzui/0.1/SuzuiProject/Suzui/obj/Debug/net10.0/Suzui.dll
+/home/yves/Documents/Dev/CSharp/Suzui/0.1/SuzuiProject/Suzui/obj/Debug/net10.0/refint/Suzui.dll
+/home/yves/Documents/Dev/CSharp/Suzui/0.1/SuzuiProject/Suzui/obj/Debug/net10.0/Suzui.pdb
+/home/yves/Documents/Dev/CSharp/Suzui/0.1/SuzuiProject/Suzui/obj/Debug/net10.0/ref/Suzui.dll

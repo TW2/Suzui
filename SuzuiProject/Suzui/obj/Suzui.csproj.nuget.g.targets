@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<Project ToolsVersion="14.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ImportGroup Condition=" '$(ExcludeRestorePackageImports)' != 'true' ">
+    <Import Project="$(NuGetPackageRoot)sdl3-cs.linux.ttf/3.2.2.15/buildTransitive/SDL3-CS.Linux.TTF.targets" Condition="Exists('$(NuGetPackageRoot)sdl3-cs.linux.ttf/3.2.2.15/buildTransitive/SDL3-CS.Linux.TTF.targets')" />
+    <Import Project="$(NuGetPackageRoot)sdl3-cs.linux.mixer/3.2.4.15/buildTransitive/SDL3-CS.Linux.Mixer.targets" Condition="Exists('$(NuGetPackageRoot)sdl3-cs.linux.mixer/3.2.4.15/buildTransitive/SDL3-CS.Linux.Mixer.targets')" />
+    <Import Project="$(NuGetPackageRoot)sdl3-cs.linux.image/3.4.8.1/buildTransitive/SDL3-CS.Linux.Image.targets" Condition="Exists('$(NuGetPackageRoot)sdl3-cs.linux.image/3.4.8.1/buildTransitive/SDL3-CS.Linux.Image.targets')" />
+    <Import Project="$(NuGetPackageRoot)sdl3-cs.linux/3.4.20/buildTransitive/SDL3-CS.Linux.targets" Condition="Exists('$(NuGetPackageRoot)sdl3-cs.linux/3.4.20/buildTransitive/SDL3-CS.Linux.targets')" />
+  </ImportGroup>
+</Project>

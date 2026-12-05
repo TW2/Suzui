@@ -1,0 +1,13 @@
+<Project>
+  <PropertyGroup>
+    <!-- Enable central package management, https://learn.microsoft.com/en-us/nuget/consume-packages/Central-Package-Management -->
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageVersion Include="CSDL3" Version="2026.12.2" />
+    <PackageVersion Include="SDL3-CS.Linux" Version="3.4.20" />
+    <PackageVersion Include="SDL3-CS.Linux.Image" Version="3.4.8.1" />
+    <PackageVersion Include="SDL3-CS.Linux.Mixer" Version="3.2.4.15" />
+    <PackageVersion Include="SDL3-CS.Linux.TTF" Version="3.2.2.15" />
+  </ItemGroup>
+</Project>

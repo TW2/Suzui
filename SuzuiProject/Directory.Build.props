@@ -1,0 +1,20 @@
+<Project>
+  <!-- See https://aka.ms/dotnet/msbuild/customize for more details on customizing your build -->
+  <PropertyGroup>
+    <!-- Stop the build on any compiler, analyzer or NuGet warning, so problems get fixed early. -->
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- Turn on the recommended set of .NET code-quality rules for the newest SDK. -->
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <!-- Check the code-style rules in .editorconfig during the build, not only in the editor. -->
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CSDL3" />
+    <PackageReference Include="SDL3-CS.Linux" />
+    <PackageReference Include="SDL3-CS.Linux.Image" />
+    <PackageReference Include="SDL3-CS.Linux.Mixer" />
+    <PackageReference Include="SDL3-CS.Linux.TTF" />
+  </ItemGroup>
+</Project>

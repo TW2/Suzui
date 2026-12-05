@@ -1,0 +1,4 @@
+# Store every text file with LF line endings in the repository, whatever the
+# operating system or tool that created it. Git picks the right line endings
+# for your computer when it checks the files out.
+* text=auto
