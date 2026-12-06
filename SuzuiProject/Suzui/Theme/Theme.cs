@@ -22,5 +22,23 @@ namespace Suzui.Theme
         public Color ButtonBackgroundMouseLeftDown { get; set; }
         public Color ButtonForegroundMouseLeftDown { get; set; }
         public Color ButtonBorderMouseLeftDown { get; set; }
+
+        //========================================================================
+        //== LABEL -------------------------------------------------------------==
+        //========================================================================
+        public Color LabelBackground { get; set; }
+        public Color LabelForeground { get; set; }
+        public Color LabelBorder { get; set; }
+
+        //========================================================================
+        //== TEXTFIELD ---------------------------------------------------------==
+        //========================================================================
+        public Color TextFieldBackground { get; set; }
+        public Color TextFieldSelectionBackground { get; set; }
+        public Color TextFieldForeground { get; set; }
+        public Color TextFieldSelectionForeground { get; set; }
+        public Color TextFieldBorder { get; set; }
+        public Color TextFieldBorderOnOver { get; set; }
+        public Color TextFieldCaret { get; set; }
     }
 }

@@ -11,7 +11,7 @@ namespace Suzui
         public string FontPath {get; set;}
         public float FontPointSize {get; set;}
 
-        public Button(string text = "Button", int x = 10, int y = 10, int width = 100, int height = 22)
+        public Button(string text = "Button", float x = 10, float y = 10, float width = 100, float height = 22)
             : base(x, y, width, height)
         {
             Text = text;

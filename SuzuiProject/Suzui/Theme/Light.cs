@@ -22,6 +22,24 @@ namespace Suzui.Theme
             ButtonBackgroundMouseLeftDown = Colors.WhiteSmoke;
             ButtonForegroundMouseLeftDown = Colors.CornFlowerBlue;
             ButtonBorderMouseLeftDown = Colors.CornFlowerBlue;
+
+            //========================================================================
+            //== LABEL -------------------------------------------------------------==
+            //========================================================================
+            LabelBackground = Colors.White;
+            LabelForeground = Colors.Black;
+            LabelBorder = Colors.LightGray;
+
+            //========================================================================
+            //== TEXTFIELD ---------------------------------------------------------==
+            //========================================================================
+            TextFieldBackground = Colors.White;
+            TextFieldSelectionBackground = Colors.CornFlowerBlue;
+            TextFieldForeground = Colors.Black;
+            TextFieldSelectionForeground = Colors.White;
+            TextFieldBorder = Colors.LightGray;
+            TextFieldBorderOnOver = Colors.Black;
+            TextFieldCaret = Colors.Black;
         }
     }
 }

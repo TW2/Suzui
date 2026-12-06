@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Suzui")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+58f58f926e2ced0ed7bab9e2c24a08ed45902327")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+84b270475ea9138b11b1e58f63e5e8cb727b44b7")]
 [assembly: System.Reflection.AssemblyProductAttribute("Suzui")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Suzui")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
