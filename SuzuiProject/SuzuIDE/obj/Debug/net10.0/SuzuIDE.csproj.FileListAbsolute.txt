@@ -144,3 +144,4 @@
 /home/yves/Documents/Dev/CSharp/Suzui/0.1/SuzuiProject/SuzuIDE/obj/Debug/net10.0/SuzuIDE.pdb
 /home/yves/Documents/Dev/CSharp/Suzui/0.1/SuzuiProject/SuzuIDE/obj/Debug/net10.0/SuzuIDE.genruntimeconfig.cache
 /home/yves/Documents/Dev/CSharp/Suzui/0.1/SuzuiProject/SuzuIDE/obj/Debug/net10.0/ref/SuzuIDE.dll
+/home/yves/Documents/Dev/CSharp/Suzui/0.1/SuzuiProject/SuzuIDE/obj/Debug/net10.0/SuzuIDE.sourcelink.json

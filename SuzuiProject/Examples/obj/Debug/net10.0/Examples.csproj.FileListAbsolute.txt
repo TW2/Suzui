@@ -144,3 +144,4 @@
 /home/yves/Documents/Dev/CSharp/Suzui/0.1/SuzuiProject/Examples/obj/Debug/net10.0/Examples.pdb
 /home/yves/Documents/Dev/CSharp/Suzui/0.1/SuzuiProject/Examples/obj/Debug/net10.0/Examples.genruntimeconfig.cache
 /home/yves/Documents/Dev/CSharp/Suzui/0.1/SuzuiProject/Examples/obj/Debug/net10.0/ref/Examples.dll
+/home/yves/Documents/Dev/CSharp/Suzui/0.1/SuzuiProject/Examples/obj/Debug/net10.0/Examples.sourcelink.json

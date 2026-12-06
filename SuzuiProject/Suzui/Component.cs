@@ -1,3 +1,4 @@
+using CSDL.TTF;
 using CSDL.Video;
 
 namespace Suzui
@@ -9,6 +10,9 @@ namespace Suzui
         public float Width { get; set;}
         public float Height { get; set;}
         public Suzui.Theme.Theme Theme { get; set;}
+        public string Text { get; set; }
+        public float TextWidth { get; private set; }
+        public float TextHeight { get; private set; }
         public bool OnMouseOver { get; set;}
 
         public Component(float x, float y, float width, float height)
@@ -18,6 +22,7 @@ namespace Suzui
             Width = width;
             Height = height;
             Theme = new Suzui.Theme.Light();
+            Text = "Component";
 
             OnMouseOver = false;
         }
@@ -34,5 +39,19 @@ namespace Suzui
             FRect rect = new FRect(X, Y, Width, Height);
             OnMouseOver = rect.Contains(new FPoint(mouseX, mouseY));
         }
+
+        public void MeasureText(Font font, string text)
+        {
+            int measuredWidth = 0;
+            int measuredHeight = 0;
+            
+            font.GetStringSize(text, out measuredWidth, out measuredHeight);
+
+            if(measuredWidth != 0) TextWidth = measuredWidth;
+            if(measuredHeight != 0) TextHeight = measuredHeight;
+
+            font.Dispose();
+        }
+
     }
 }
