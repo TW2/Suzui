@@ -14,6 +14,12 @@ namespace Suzui
         public float TextWidth { get; private set; }
         public float TextHeight { get; private set; }
         public bool OnMouseOver { get; set;}
+        public bool OnMouseLeftPressed { get; set; }
+        public bool OnMouseLeftReleased { get; set; }
+        public bool OnMouseMiddlePressed { get; set; }
+        public bool OnMouseMiddleReleased { get; set; }
+        public bool OnMouseRightPressed { get; set; }
+        public bool OnMouseRightReleased { get; set; }
 
         public Component(float x, float y, float width, float height)
         {
@@ -25,6 +31,12 @@ namespace Suzui
             Text = "Component";
 
             OnMouseOver = false;
+            OnMouseLeftPressed = false;
+            OnMouseLeftReleased = false;
+            OnMouseMiddlePressed = false;
+            OnMouseMiddleReleased = false;
+            OnMouseRightPressed = false;
+            OnMouseRightReleased = false;
         }
 
         public override void Paint(Renderer renderer)
@@ -49,8 +61,6 @@ namespace Suzui
 
             if(measuredWidth != 0) TextWidth = measuredWidth;
             if(measuredHeight != 0) TextHeight = measuredHeight;
-
-            font.Dispose();
         }
 
     }

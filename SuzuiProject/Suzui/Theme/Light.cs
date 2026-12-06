@@ -19,6 +19,9 @@ namespace Suzui.Theme
             ButtonBackgroundOnOver = Colors.WhiteSmoke;
             ButtonForegroundOnOver = Colors.Black;
             ButtonBorderOnOver = Colors.Gray;
+            ButtonBackgroundMouseLeftDown = Colors.WhiteSmoke;
+            ButtonForegroundMouseLeftDown = Colors.CornFlowerBlue;
+            ButtonBorderMouseLeftDown = Colors.CornFlowerBlue;
         }
     }
 }

@@ -36,15 +36,24 @@ namespace Suzui
 
                 foreach(Component c in components)
                 {
-                    bool onMouseOverOld = c.OnMouseOver;
-                    FPoint point = Mouse.GetState().Position;
-                    c.MouseOver(point.X, point.Y);
-                    bool onMouseOverNew = c.OnMouseOver;
-                    if(onMouseOverOld != onMouseOverNew)
+                    // /!\ IMPORTANT /!\ On appelle toutes les méthodes afin de déclencher leur état respectif /!\
+                    bool overChanged = MouseOverChanged(c);
+                    bool leftPressed = MouseLeftPressed(c);
+                    bool leftReleased = MouseLeftReleased(c);
+                    bool middlePressed = MouseMiddlePressed(c);
+                    bool middleReleased = MouseMiddleReleased(c);
+                    bool rightPressed = MouseRightPressed(c);
+                    bool rightReleased = MouseRightReleased(c);
+
+                    // Si un état a changé on déclenche une requête de redessinement
+                    if(overChanged 
+                        || leftPressed || leftReleased
+                        || middlePressed || middleReleased
+                        || rightPressed || rightReleased)
                     {
                         Repaint();
                         break;
-                    }                    
+                    }
                 }
 
                 if(breaker == true)
@@ -64,6 +73,63 @@ namespace Suzui
                     repaint = false;
                 }
             }
+        }
+
+        private static bool MouseOverChanged(Component c)
+        {
+            bool onMouseOverOld = c.OnMouseOver;
+            FPoint point = Mouse.GetState().Position;
+            c.MouseOver(point.X, point.Y);
+            bool onMouseOverNew = c.OnMouseOver;
+            return onMouseOverOld != onMouseOverNew;
+        }
+
+        private static bool MouseLeftPressed(Component c)
+        {
+            bool oldState = c.OnMouseLeftPressed;
+            bool newState = Events.Mouse.IsDown(MouseButtonFlags.Left);
+            c.OnMouseLeftPressed = newState;
+            return oldState != newState;
+        }
+
+        private static bool MouseLeftReleased(Component c)
+        {
+            bool oldState = c.OnMouseLeftReleased;
+            bool newState = Events.Mouse.IsUp(MouseButtonFlags.Left);
+            c.OnMouseLeftReleased = newState;
+            return oldState != newState;
+        }
+
+        private static bool MouseMiddlePressed(Component c)
+        {
+            bool oldState = c.OnMouseMiddlePressed;
+            bool newState = Events.Mouse.IsDown(MouseButtonFlags.Middle);
+            c.OnMouseMiddlePressed = newState;
+            return oldState != newState;
+        }
+
+        private static bool MouseMiddleReleased(Component c)
+        {
+            bool oldState = c.OnMouseMiddleReleased;
+            bool newState = Events.Mouse.IsUp(MouseButtonFlags.Middle);
+            c.OnMouseMiddleReleased = newState;
+            return oldState != newState;
+        }
+
+        private static bool MouseRightPressed(Component c)
+        {
+            bool oldState = c.OnMouseRightPressed;
+            bool newState = Events.Mouse.IsDown(MouseButtonFlags.Right);
+            c.OnMouseRightPressed = newState;
+            return oldState != newState;
+        }
+
+        private static bool MouseRightReleased(Component c)
+        {
+            bool oldState = c.OnMouseRightReleased;
+            bool newState = Events.Mouse.IsUp(MouseButtonFlags.Right);
+            c.OnMouseRightReleased = newState;
+            return oldState != newState;
         }
         
 
