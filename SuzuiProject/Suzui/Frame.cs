@@ -12,15 +12,17 @@ namespace Suzui
         private bool repaint; // Repaint if true in the loop
         private bool breaker; // Loop breaker
         private readonly List<Component> components = new List<Component>();
-        
 
+        public static string? LastChar { get; set; }
         public Frame(string windowName, int width, int height)
         {
             repaint = false;
             window = new Window(windowName, width, height);
             renderer = new Renderer(window);
             renderer.ClearColor = Color.White;
-
+            LastChar = "";
+            CSDL.Input.Keyboards.StartTextInput(window);
+            Events.Keyboard.TextInput += MyTextInputEventArgs;
         }
 
         public void Show()
@@ -30,12 +32,14 @@ namespace Suzui
             breaker = false;
 
             long ns = 0L;
+            bool backspaceTriggered = false;
 
             while (running)
             {
                 Events.PollAll();
                 if (Events.Common.QuitRequested()) running = false;
                 if (Events.Keyboard.IsDown(Scancode.Escape)) running = false;
+                if (Events.Keyboard.IsDown(Scancode.Backspace)) backspaceTriggered = true;
 
                 // On définit pour tous les composants l'état inactif
                 foreach(Component c in components)
@@ -57,10 +61,41 @@ namespace Suzui
                     // On définit pour le composant présent l'état actif
                     if(leftPressed) c.Active = true;
 
+                    // On définit le focus d'un élément
+                    if(c.Active)
+                    {
+                        foreach(Component component in components)
+                        {
+                            if(component.GetHashCode() != c.GetHashCode())
+                            {
+                                c.HasFocus = false;
+                            }
+                        }
+
+                        c.HasFocus = true;
+                    }
+                    
                     // On se renseigne sur le temps
                     if(c.GetType() == typeof(TextField))
                     {
                         TextField tf = (TextField)c;
+
+                        if(tf.HasFocus == true)
+                        {
+                            if (backspaceTriggered && tf.Text.Length > 0)
+                            {
+                                string s1 = tf.Text;
+                                string s2 = s1.Substring(0, s1.Length - 1);
+                                tf.Text = s2;
+                                backspaceTriggered = false;
+                            }
+                            else
+                            {
+                                tf.Text = tf.Text + LastChar;
+                            }                            
+                            LastChar = "";
+                            Repaint(); // Active true pour le redessinement, ceci ne redessine pas maintenant
+                        }
 
                         if(tf.OnMouseOver == true)
                         {
@@ -68,7 +103,7 @@ namespace Suzui
                             {
                                 ns = CSDL.Time.Now;
                                 tf.CaretUpdate = true;
-                                Repaint();
+                                Repaint(); // Active true pour le redessinement, ceci ne redessine pas maintenant
                                 break;
                             }
                         }                        
@@ -82,7 +117,7 @@ namespace Suzui
                         || rightPressed || rightReleased
                         || c.Active)
                     {
-                        Repaint();
+                        Repaint(); // Active true pour le redessinement, ceci ne redessine pas maintenant
                         break;
                     }
                 }
@@ -104,6 +139,11 @@ namespace Suzui
                     repaint = false;
                 }
             }
+        }
+
+        public static void MyTextInputEventArgs(CSDL.TextInputEvent args)
+        {
+            LastChar = args.Text;
         }
 
         private static bool MouseOverChanged(Component c)
@@ -162,7 +202,7 @@ namespace Suzui
             c.OnMouseRightReleased = newState;
             return oldState != newState;
         }
-        
+
 
         public override void Paint(Renderer renderer)
         {

@@ -14,6 +14,7 @@ namespace Suzui
         public float TextWidth { get; private set; }
         public float TextHeight { get; private set; }
         public bool Active { get; set; }
+        public bool HasFocus { get; set; }
         public bool OnMouseOver { get; set;}
         public bool OnMouseLeftPressed { get; set; }
         public bool OnMouseLeftReleased { get; set; }
@@ -32,6 +33,7 @@ namespace Suzui
             Text = "Component";
 
             Active = false;
+            HasFocus = false;
             OnMouseOver = false;
             OnMouseLeftPressed = false;
             OnMouseLeftReleased = false;
@@ -52,6 +54,12 @@ namespace Suzui
         {
             FRect rect = new FRect(X, Y, Width, Height);
             OnMouseOver = rect.Contains(new FPoint(mouseX, mouseY));
+        }
+
+        public bool IsMouseOut(float mouseX, float mouseY)
+        {
+            FRect rect = new FRect(X, Y, Width, Height);
+            return !rect.Contains(new FPoint(mouseX, mouseY));
         }
 
         public void MeasureText(Font font, string text)
