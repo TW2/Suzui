@@ -28,11 +28,20 @@ namespace Suzui
             bool running = true;
             repaint = true;
             breaker = false;
+
+            long ns = 0L;
+
             while (running)
             {
                 Events.PollAll();
                 if (Events.Common.QuitRequested()) running = false;
                 if (Events.Keyboard.IsDown(Scancode.Escape)) running = false;
+
+                // On définit pour tous les composants l'état inactif
+                foreach(Component c in components)
+                {
+                    c.Active = false;
+                }
 
                 foreach(Component c in components)
                 {
@@ -45,11 +54,33 @@ namespace Suzui
                     bool rightPressed = MouseRightPressed(c);
                     bool rightReleased = MouseRightReleased(c);
 
+                    // On définit pour le composant présent l'état actif
+                    if(leftPressed) c.Active = true;
+
+                    // On se renseigne sur le temps
+                    if(c.GetType() == typeof(TextField))
+                    {
+                        TextField tf = (TextField)c;
+
+                        if(tf.OnMouseOver == true)
+                        {
+                            if(CSDL.Time.Now - ns >= 500_000_000L)
+                            {
+                                ns = CSDL.Time.Now;
+                                tf.CaretUpdate = true;
+                                Repaint();
+                                break;
+                            }
+                        }                        
+                    }
+                    
+
                     // Si un état a changé on déclenche une requête de redessinement
                     if(overChanged 
                         || leftPressed || leftReleased
                         || middlePressed || middleReleased
-                        || rightPressed || rightReleased)
+                        || rightPressed || rightReleased
+                        || c.Active)
                     {
                         Repaint();
                         break;

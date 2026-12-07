@@ -5,14 +5,18 @@ namespace Suzui
 {
     public class TextField : Suzui.Component
     {
-        public string FontPath {get; set;}
-        public float FontPointSize {get; set;}
+        public string FontPath { get; set; }
+        public float FontPointSize { get; set; }
+        public bool CaretUpdate { get; set; }
+        public bool CaretVisible { get; set; }
 
         public TextField(float x, float y, float width = 150, float height = 22) : base(x, y, width, height)
         {
             Text = "TextField";
             FontPath = AppDomain.CurrentDomain.BaseDirectory + @"Assets/Fonts/gontserrat/Gontserrat-Regular.ttf";
             FontPointSize = 12f;
+            CaretUpdate = true;
+            CaretVisible = true;
         }
 
         public override void Paint(Renderer renderer)
@@ -35,8 +39,19 @@ namespace Suzui
                         renderer.RenderTexture(texture, new FRect(0, 0, TextWidth, TextHeight), new FRect(X + 4, Y + y, TextWidth, TextHeight));
                     }
                 }
+
+                // On dessine la barre après le texte qui clignotte si CaretUpdate est true
+                if(CaretUpdate == true)
+                {
+                    if (CaretVisible)
+                    {
+                        renderer.DrawColor = Theme.TextFieldForeground;
+                        renderer.RenderLine(new Line(X + 4 + TextWidth + 1, Y + y, X + 4 + TextWidth + 1, Y + y + TextHeight * 0.8f));
+                    }
+                    CaretUpdate = false;
+                    CaretVisible = !CaretVisible;
+                }
             }
-               
             
             // On dessine la bordure
             renderer.DrawColor = OnMouseOver ? Theme.TextFieldBorderOnOver : Theme.TextFieldBorder;

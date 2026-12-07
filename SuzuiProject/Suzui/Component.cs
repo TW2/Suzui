@@ -13,6 +13,7 @@ namespace Suzui
         public string Text { get; set; }
         public float TextWidth { get; private set; }
         public float TextHeight { get; private set; }
+        public bool Active { get; set; }
         public bool OnMouseOver { get; set;}
         public bool OnMouseLeftPressed { get; set; }
         public bool OnMouseLeftReleased { get; set; }
@@ -30,6 +31,7 @@ namespace Suzui
             Theme = new Suzui.Theme.Light();
             Text = "Component";
 
+            Active = false;
             OnMouseOver = false;
             OnMouseLeftPressed = false;
             OnMouseLeftReleased = false;
